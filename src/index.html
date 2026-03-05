@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        #warning {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-[#6ec5f7] w-[100%] h-[1000px] relative ">
+
+        <div class=" border-2 border-[gray] delete hidden  absolute bg-[white]  rounded-[15px] flex flex-col justify-center gap-10 items-center left-[40%] top-[25%]  w-[500px] h-[250px] shadow-[2px_2px_10px_black]">
+            <p class="text-[red] font-[700] text-3xl p-[10px]">
+                Are you sure you want to delete it?
+            </p>
+            <i class="fa-solid fa-triangle-exclamation" style="color: orange; font-size:44px;"></i>
+            <div class="flex gap-5">
+                <button class="btnDel py-2 px-6 bg-[red] text-[white]  rounded-2xl cursor-pointer hover:bg-[#690000] transition-colors" value="yes">Yes</button>
+                <button class="btnDel py-2 px-6 bg-[#2424fd] text-[white]  rounded-2xl cursor-pointer hover:bg-[#0101bd] transition-colors" value="no" >No</button>
+            </div>
+        </div>
+
+
+        <!-- add box -->
+        <div id="taskBox"
+            class="hidden absolute  flex flex-col p-[25px] w-[35%] bg-[white] h-[450px] justify-around rounded-[20px] bottom-[400px] left-[30%] shadow-[2px_2px_5px_black]">
+
+            <div class="flex flex-row w-[100%] justify-between  ">
+                <p class="task" class="text-[25px] font-[700]">Add Task</p>
+                <button id="exits"
+                    class="   px-[10px] border-[2px] border-[#3535fb] text-shadow-2xs text-[#3535fb] rounded-[5px] hover:bg-[#3535fb] hover:text-[white] transition-colors cursor-pointer">
+                    X
+                </button>
+            </div>
+            <p class="text-[20px] ">
+                Task
+            </p>
+
+            <input id="inputCourse" type="text" placeholder="Web homework"
+                class="border-[2px] border-[#53daf8] w-[70%] p-[10px] rounded-2xl focus:border-[#53daf8]">
+            <p>Priority</p>
+            <div class="flex w-[60%] justify-between gap-5">
+                <button
+                    class="priority text-[red] border-2 border-[red] hover:text-[white] hover:bg-[#df0808] py-[3px] px-[25px] rounded-[10px] cursor-pointer  transition-colors">High</button>
+                <button
+                    class="priority text-[orange] border-[orange] border-2 py-[3px] px-[25px] rounded-[10px] cursor-pointer hover:bg-[orange] hover:text-[white] transition-colors">Medium</button>
+                <button
+                    class="priority text-[#27cb27] border-[#27cb27] border-2 py-[3px] px-[25px] rounded-[10px] cursor-pointer hover:bg-[#27cb27] hover:text-[white] transition-colors">Low</button>
+            </div>
+
+            <p>Status</p>
+            <div class="flex w-[76%] justify-between gap-5 ">
+                <button
+                    class="SelectStatus text-[#4396ed] border-[2px] border-[#4396ed]  hover:text-[white] hover:bg-[#4396ed] px-[5px] rounded-[10px] cursor-pointer   transition-colors  w-[150px]">To
+                    Do</button>
+                <button
+                    class="SelectStatus text-[#4396ed] border-[2px] border-[#4396ed] hover:text-[white] hover:bg-[#4396ed] px-[5px] rounded-[10px] cursor-pointer   transition-colors  w-[150px]">Progress</button>
+                <button
+                    class="SelectStatus text-[#4396ed] border-[2px] border-[#4396ed] hover:text-[white] hover:bg-[#4396ed] px-[5px] rounded-[10px] cursor-pointer   transition-colors  w-[150px]">Done</button>
+            </div>
+            <button id="add"
+                class="ml-[80%] w-[100px] text-[white] bg-[#ae0aae] py-[3px] px-[25px] rounded-[10px] cursor-pointer hover:bg-[#820882] transition-colors ">
+                Add
+            </button>
+        </div>
+
+        <div id="warning"
+            class="flex flex-col justify-around items-center w-[450px] h-[250px] bg-[white] absolute bottom-[35%] left-[35%] fixed rounded-3xl shadow-[2px_2px_5px_black] ">
+            <p class="text-[red] text-2xl font-[500]">Are you sure ?</p>
+            <i class="fa-solid fa-triangle-exclamation" style="color:red; font-size:60px;"></i>
+            <div class="flex flex-row w-[50%] justify-around items-center">
+                <button
+                    class="w-[100px] h-[30px] bg-[red] text-[white] rounded-2xl hover:bg-[#9d0000] cursor-pointer transition-colors">Yes</button>
+                <button
+                    class="w-[100px] h-[30px] bg-[blue] text-[white] rounded-2xl hover:bg-[#08088e] cursor-pointer transition-colors">No</button>
+            </div>
+        </div>
+
+
+
+        <div class=" flex flex w-[80%] justify-between items-center ml-[10%] pt-[5%] pb-[5%]">
+            <h1 class="font-[700] text-[35px]">Task List</h1>
+            <button id="task"
+                class="text-[white] py-[10px] px-[25px] bg-[purple] hover:bg-[#490549] rounded-2xl flex justify-center items-center cursor-pointer">
+                Add Task
+            </button>
+        </div class="flex flex-col justify-center items-center w-[100%] gap-5">
+
+        <div class="flex flex-col w-[100%] justify-center items-center gap-10">
+            <div
+                class="flex flex-row justify-around items-center h-[80px] rounded-3xl bg-[white] w-[70%] shadow-2xs shadow-[#d1d0d0]">
+                <div class="font-[700] text-[20px] text-[#3bf2ff] text-shadow-2xs w-[35%]">
+                    Task
+                </div>
+                <div class="font-[700] text-[20px] text-[#3bf2ff] text-shadow-2xs">
+                    Priority
+                </div>
+                <div class="font-[700] text-[20px] text-[#3bf2ff] text-shadow-2xs">
+                    Status
+                </div>
+                <div class="font-[700] text-[20px] text-[orange] text-shadow-2xs">
+                    Action
+                </div>
+            </div>
+
+            <div id="taskList" class="flex flex-col w-[100%] justify-center items-center gap-5 mt-5">
+                
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
